@@ -4,6 +4,7 @@
  */
 
 import { fetchPage, getFetchStats, resetFetchStats } from './fetcher.js';
+import { discoverBooks } from './catalogue.js';
 
 const BASE_URL = 'https://books.toscrape.com/catalogue/page-1.html';
 
@@ -13,14 +14,15 @@ async function main() {
 
   resetFetchStats();
 
-  // ── Stage 1: Fetch the first catalogue page ──────────────────────────
-  console.log('── Stage 1: Fetch & cache ──');
-  const page1 = await fetchPage(BASE_URL, { skipDelay: true });
-  console.log(`  Page 1 size: ${page1.size} bytes, from cache: ${page1.fromCache}\n`);
+  // ── Stage 1 & 2: Fetch catalogue pages, discover book URLs ───────────
+  console.log('── Stage 1–2: Discover books ──');
+  const { bookUrls, cataloguePageCount } = await discoverBooks(BASE_URL);
 
   // ── Summary ──────────────────────────────────────────────────────────
   const fetchStats = getFetchStats();
-  console.log('── Run summary ──');
+  console.log('\n── Run summary ──');
+  console.log(`  catalogue_pages=${cataloguePageCount}`);
+  console.log(`  discovered=${bookUrls.length}  unique_urls=${bookUrls.length}`);
   console.log(`  fetches=${fetchStats.fetches}  cache_hits=${fetchStats.cacheHits}`);
   console.log('\nPipeline complete.');
 }
