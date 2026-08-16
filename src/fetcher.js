@@ -123,6 +123,6 @@ export function resetFetchStats() {
 /**
  * Sleep for a given number of milliseconds.
  */
-function sleep(ms) {
+export function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
