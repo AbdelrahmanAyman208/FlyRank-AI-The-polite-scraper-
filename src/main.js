@@ -6,6 +6,8 @@
 import { fetchPage, getFetchStats, resetFetchStats } from './fetcher.js';
 import { discoverBooks } from './catalogue.js';
 import { extractBookDetails } from './extractor.js';
+import { normalizeRecord } from './normalizer.js';
+import { validateAndStore } from './validator.js';
 
 const BASE_URL = 'https://books.toscrape.com/catalogue/page-1.html';
 
@@ -30,10 +32,13 @@ async function main() {
   }
 
   console.log(`\n  detail_pages=${rawRecords.length}`);
-  if (rawRecords.length > 0) {
-    console.log('\nSample raw record:');
-    console.log(JSON.stringify(rawRecords[0], null, 2));
-  }
+
+  // ── Stage 4: Normalise, validate, store ──────────────────────────────
+  console.log('\n── Stage 4: Normalise & Validate ──');
+  const cleanRecords = rawRecords.map(normalizeRecord);
+  const { validCount, invalidCount } = await validateAndStore(cleanRecords);
+
+  console.log(`  valid_records=${validCount}  invalid_records=${invalidCount}`);
 
   // ── Summary ──────────────────────────────────────────────────────────
   const fetchStats = getFetchStats();
@@ -41,6 +46,7 @@ async function main() {
   console.log(`  catalogue_pages=${cataloguePageCount}`);
   console.log(`  discovered=${bookUrls.length}  unique_urls=${bookUrls.length}`);
   console.log(`  detail_pages=${rawRecords.length}`);
+  console.log(`  valid_records=${validCount}  invalid_records=${invalidCount}`);
   console.log(`  fetches=${fetchStats.fetches}  cache_hits=${fetchStats.cacheHits}`);
   console.log('\nPipeline complete.');
 }
