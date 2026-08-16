@@ -124,19 +124,19 @@ The data on Books to Scrape is already present in the HTML the server sends — 
 
 ```json
 {
-  "started_at": "2026-08-15T23:00:00.000Z",
-  "duration_seconds": 45.2,
+  "started_at": "2026-08-16T01:18:34.583Z",
+  "duration_seconds": 2.2,
   "catalogue_pages_fetched": 3,
-  "book_pages_fetched": 60,
+  "book_pages_fetched": 61,
   "cache_hits": 63,
   "valid_records": 60,
   "invalid_records": 0,
-  "failed_pages": 0,
-  "failed_urls": []
+  "failed_pages": 1,
+  "failed_urls": [
+    "https://books.toscrape.com/fake-book"
+  ]
 }
 ```
-
-*(This will be replaced with a real report after the first successful run.)*
 
 ---
 
