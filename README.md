@@ -140,6 +140,26 @@ The data on Books to Scrape is already present in the HTML the server sends — 
 
 ---
 
+## Bonus B: AI vs me
+
+**Question 1 — What did the AI do better?**
+The AI's code was significantly more concise, putting almost everything into a single `main.js` file. It used a clever unified `fetchWithRetry(url, isCatalogue = false)` function that handled both catalogue pages and book pages elegantly. I understand the code perfectly, though I prefer my modular approach for maintainability.
+
+**Question 2 — What did it get wrong or silently skip?**
+- **Console output**: The AI version runs completely silently until it prints "Done!". It didn't log any progress or print a run summary to the terminal.
+- **Validation strictness**: In its `schema.js`, it defined `fetched_at: z.string()`, whereas I defined `z.string().datetime()`. It missed the opportunity for strict ISO-8601 validation.
+
+**Question 3 — What did my prompt forget to say?**
+- **Cache file naming**: I forgot to specify the cache file naming convention (e.g. `catalogue--page-1.html`). Because of this, the AI used its own convention (`https___books_toscrape_com_catalogue_page_1_html.html`) and couldn't reuse my existing cache, forcing it to re-download all 63 pages!
+- **Fake URL test**: I forgot to instruct the AI to inject a fake URL into the list to explicitly test its 404 failure handling.
+- **Console logging**: I didn't tell it to print progress (`FETCH`, `CACHE HIT`, etc.), which is why it ran silently.
+
+**Production judgment**: *Would I ship this AI version to production as-is?*
+No. While it perfectly executed the logic and successfully handled idempotency and retries, the lack of console logging makes it completely opaque to run, and the lack of a modular structure would make it harder to extend later (e.g., adding proxy rotation).
+
+### What changed between v1 and v2?
+In the v2 prompt (`ai-version/PROMPT-v2.md`), I explicitly added rules for cache file naming, console logging progress, and injecting a fake URL. As a result, the v2 AI script correctly reused my original cache files and printed beautiful progress logs exactly like my hand-built version!
+
 ## License
 
 MIT
